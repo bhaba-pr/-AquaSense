@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSense | Sample History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">💧 AquaSense</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#analyzer">Analyzer</a>
+        <a href="/history">History</a>
+        <a href="/#about">About</a>
+    </nav>
+</header>
+
+<section class="history-section">
+    <span class="tag">DATABASE MANAGEMENT</span>
+    <h1>Sample History</h1>
+    <p>View all previously analyzed water samples.</p>
+
+    <div class="history-card">
+        <div class="history-top">
+            <h2>Previous Tests</h2>
+            <span class="record-count">{{ records|length }} Records</span>
+        </div>
+
+        {% if records %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sample ID</th>
+                        <th>Sample Name</th>
+                        <th>pH</th>
+                        <th>Turbidity</th>
+                        <th>Hardness</th>
+                        <th>Result</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in records %}
+                    <tr>
+                        <td>#{{ item['id'] }}</td>
+                        <td>{{ item['sample_name'] }}</td>
+                        <td>{{ item['ph'] }}</td>
+                        <td>{{ item['turbidity'] }}</td>
+                        <td>{{ item['hardness'] }}</td>
+                        <td>{{ item['result'] }}</td>
+                        <td>{{ item['date'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-history">
+            <div class="empty-icon">💧</div>
+            <h3>No samples analyzed yet</h3>
+            <p>Your saved water analysis records will appear here.</p>
+            <a href="/#analyzer" class="main-btn">Analyze Water</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <a href="/" class="back-link">← Back to Home</a>
+</section>
+
+<footer>
+    <h3>💧 AquaSense</h3>
+    <p>Understand Your Water. Protect Your Future.</p>
+    <p>Academic Project | Chemistry × IT × Society</p>
+</footer>
+
+</body>
+</html>

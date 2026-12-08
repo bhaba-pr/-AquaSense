@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSense | Water Quality Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">💧 AquaSense</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#analyzer">Analyzer</a>
+        <a href="/history">History</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">SMART WATER ANALYSIS PLATFORM</span>
+        <h1>Know Your Water.<br><span>Protect Your Health.</span></h1>
+        <p>
+            Analyze water quality through scientific parameters.
+            Understand your water with the power of technology.
+        </p>
+        <a href="#analyzer" class="main-btn">Analyze Your Water →</a>
+    </div>
+    <div class="water-art">
+        <div class="circle">💧</div>
+        <div class="floating f1">PURE WATER</div>
+        <div class="floating f2">SCIENCE + TECHNOLOGY</div>
+    </div>
+</section>
+
+<section class="analyzer" id="analyzer">
+    <div class="section-heading">
+        <span class="tag">WATER TESTING</span>
+        <h2>Water Quality Analyzer</h2>
+        <p>Enter your sample readings to begin the analysis.</p>
+    </div>
+
+    <form method="POST" class="analysis-card">
+
+        <div class="form-group">
+            <label>Sample Name</label>
+            <input type="text" name="sample_name"
+                   placeholder="e.g. Drinking Water Sample 01"
+                   required>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>pH Value</label>
+                <input type="number" name="ph"
+                       placeholder="e.g. 7.2"
+                       min="0" max="14" step="0.01" required>
+                <small>Scale: 0 – 14</small>
+            </div>
+
+            <div class="form-group">
+                <label>Turbidity (NTU)</label>
+                <input type="number" name="turbidity"
+                       placeholder="e.g. 0.8"
+                       min="0" step="0.01" required>
+                <small>Cloudiness of water</small>
+            </div>
+
+            <div class="form-group">
+                <label>Total Hardness (mg/L)</label>
+                <input type="number" name="hardness"
+                       placeholder="e.g. 150"
+                       min="0" step="0.01" required>
+                <small>As CaCO₃</small>
+            </div>
+        </div>
+
+        <button type="submit" class="main-btn">
+            Check Water Quality →
+        </button>
+
+    </form>
+
+   
+{% if result %}
+<div class="result-card">
+
+    <span class="tag">ANALYSIS REPORT</span>
+
+    <h2>{{ result }}</h2>
+
+    {% if parameters %}
+
+    <div class="parameter-results">
+
+        {% for name, item in parameters.items() %}
+
+        <div class="parameter-card">
+
+            <h3>{{ name }}</h3>
+
+            <div class="parameter-value">
+                {{ item.value }} {{ item.unit }}
+            </div>
+
+            <p>Acceptable: {{ item.acceptable }}</p>
+
+            <span class="status
+                {% if item.status == 'Acceptable' %}
+                    good
+                {% elif item.status == 'Permissible' %}
+                    warning
+                {% else %}
+                    bad
+                {% endif %}">
+                {{ item.status }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <p>Analysis based on selected BIS drinking water parameters.</p>
+
+    <small>
+        This is preliminary screening, not a drinking-water safety certificate.
+        Other chemical and microbiological tests are necessary.
+    </small>
+
+</div>
+{% endif %}
+
+</section>
+
+<section class="about" id="about">
+    <span class="tag">OUR PURPOSE</span>
+    <h2>Science Meets Technology</h2>
+    <p>
+        AquaSense connects Chemistry, Information Technology and Society.
+        Chemistry provides the scientific parameters, IT processes the data,
+        and society benefits from improved water-quality awareness.
+    </p>
+
+    <div class="feature-grid">
+        <div class="feature">
+            <h3>⚗ Chemistry</h3>
+            <p>Understanding pH, turbidity and hardness.</p>
+        </div>
+        <div class="feature">
+            <h3>💻 Information Technology</h3>
+            <p>Digital analysis and database management.</p>
+        </div>
+        <div class="feature">
+            <h3>🌍 Society</h3>
+            <p>Promoting clean water awareness.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3>💧 AquaSense</h3>
+    <p>Understand Your Water. Protect Your Future.</p>
+    <p>Academic Project | Chemistry × IT × Society</p>
+</footer>
+
+</body>
+</html>
