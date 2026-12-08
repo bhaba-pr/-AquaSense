@@ -150,7 +150,8 @@ def history():
     )
 
 
-# Run application
+# Initialize database when the application starts
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
